@@ -1,0 +1,13 @@
+node_modules/
+**/node_modules/
+.env
+.env.local
+.env.*.local
+**/.next/
+**/dist/
+**/coverage/
+*.log
+*.tsbuildinfo
+api/prisma-read/generated/
+/data/mongodb/
+/data/logs/

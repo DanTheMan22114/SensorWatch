@@ -1,0 +1,22 @@
+{
+  "name": "sensorwatch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.21.0", "npm": ">=10.0.0" },
+  "workspaces": ["api", "web", "report-service"],
+  "scripts": {
+    "dev:api": "npm run dev --workspace @sensorwatch/api",
+    "dev:web": "npm run dev --workspace @sensorwatch/web",
+    "dev:report": "npm run dev --workspace @sensorwatch/report-service",
+    "seed": "npm run seed --workspace @sensorwatch/api",
+    "seed:performance": "npm run seed:performance --workspace @sensorwatch/api",
+    "explain": "npm run explain --workspace @sensorwatch/api",
+    "test": "npm run test --workspaces --if-present && npm run test:runtime",
+    "test:runtime": "node --test scripts/*.test.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "start": "node --env-file-if-exists=.env scripts/start.mjs",
+    "setup": "node scripts/setup.mjs"
+  }
+}
